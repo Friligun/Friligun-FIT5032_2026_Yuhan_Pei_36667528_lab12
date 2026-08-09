@@ -39,7 +39,7 @@ jobs:
           touch dist/.nojekyll
 
       - name: Deploy to gh-pages
-        uses: JamesIves/github-pages-deploy-action@v4.1.4
+        uses: JamesIves/github-pages-deploy-action@v4.7.3
         with:
           branch: gh-pages
           folder: dist
