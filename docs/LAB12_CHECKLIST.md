@@ -9,7 +9,7 @@
 - [x] Configure the production Vite base path for the GitHub repository.
 - [x] Add a `404.html` SPA fallback and `.nojekyll` file for GitHub Pages.
 - [x] Capture the GitHub Actions page while the workflow is running or after it succeeds.
-- [x] Add the final GitHub Pages URL to the submission PDF (Pages source still needs to be enabled in repository Settings).
+- [x] Add the final GitHub Pages URL to the submission PDF (verified live with HTTP 200).
 
 ## 12.2 Distinction/High Distinction
 

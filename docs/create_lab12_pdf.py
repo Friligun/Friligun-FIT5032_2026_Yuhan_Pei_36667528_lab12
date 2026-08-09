@@ -11,6 +11,7 @@ from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, S
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "FIT5032_Lab12_Submission_Yuhan_Pei_36667528.pdf"
 ACTION_IMAGE = ROOT / "docs" / "screenshots" / "lab12-actions-success.png"
+PAGES_IMAGE = ROOT / "docs" / "screenshots" / "lab12-pages-live.png"
 
 styles = getSampleStyleSheet()
 styles.add(ParagraphStyle(name="TitleCenter", parent=styles["Title"], alignment=TA_CENTER, fontSize=22, leading=28, textColor=colors.HexColor("#16324f")))
@@ -38,7 +39,7 @@ requirements = [
     ["Lab requirement", "Evidence / status"],
     ["12.1: workflow triggered by push to main", "Completed in .github/workflows/deploy.yml"],
     ["12.1: npm ci, build, and gh-pages deployment", "Completed; successful run shown on page 2"],
-    ["12.1: GitHub Pages link", pages_url + " (enable Pages source: gh-pages / root)"],
+    ["12.1: GitHub Pages link", pages_url + " (live; verified HTTP 200)"],
     ["12.2: TTBF research", "Answer on page 3"],
     ["12.2: Hotlinking research", "Answer on page 4"],
 ]
@@ -72,12 +73,17 @@ story = [
     Paragraph(f"Repository: <b>{repo_url}</b>", styles["BodySmall"]),
     Paragraph(f"GitHub Pages target: <b>{pages_url}</b>", styles["BodySmall"]),
     Paragraph(f"Successful Actions run: <b>{actions_url}</b>", styles["BodySmall"]),
-    Paragraph("The workflow builds the Vite application, creates the SPA fallback and deploys dist to gh-pages. The public Pages URL currently returns GitHub's 404 page because the repository Pages setting still needs gh-pages as its source.", styles["BodySmall"]),
+    Paragraph("The workflow builds the Vite application, creates the SPA fallback and deploys dist to gh-pages. GitHub Pages is configured to publish gh-pages from the repository root, and the public Pages URL was verified with HTTP 200.", styles["BodySmall"]),
     PageBreak(),
     Paragraph("12.1 Evidence: GitHub Actions deployment", styles["Section"]),
     Paragraph("The run was triggered by a push to main and completed successfully. The run summary shows the build-and-deploy job, commit 4bdf0ab and the deploy.yml workflow.", styles["BodySmall"]),
     Spacer(1, 0.1 * inch),
     Image(str(ACTION_IMAGE), width=7.05 * inch, height=6.8 * inch),
+    PageBreak(),
+    Paragraph("12.1 Evidence: GitHub Pages publication", styles["Section"]),
+    Paragraph("GitHub repository Settings confirms that the site is live at the required GitHub Pages URL. The publishing source is gh-pages and the root folder.", styles["BodySmall"]),
+    Spacer(1, 0.1 * inch),
+    Image(str(PAGES_IMAGE), width=7.05 * inch, height=5.22 * inch),
     PageBreak(),
     Paragraph("12.2 Research: TTBF", styles["Section"]),
     Paragraph("Time to First Byte (TTFB) is the elapsed time from a browser request until the first response byte arrives. It reflects connection setup, server processing and waiting time before the response begins.", styles["BodySmall"]),
